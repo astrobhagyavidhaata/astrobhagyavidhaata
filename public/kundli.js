@@ -893,8 +893,6 @@
     renderVargaCharts(chart);
     renderAstrologyCalculations(chart);
     const panel=$("kBox");if(panel)panel.style.display="block";
-    const launch=$("aiAstrologerLaunch");if(launch)launch.hidden=false;
-    const aiPanel=$("aiAstrologer");if(aiPanel)aiPanel.hidden=false;
     const message=$("message");
     if(message){message.style.display="block";message.textContent="आपकी पिछली जन्म जानकारी और कुंडली वापस लोड हो गई है।";}
     document.dispatchEvent(new CustomEvent("astro:kundli-ready",{detail:chart}));
@@ -1030,11 +1028,6 @@
 
       const panel = $("kBox");
       if (panel) panel.style.display = "block";
-      const aiPanel = $("aiAstrologer");
-      if (aiPanel) aiPanel.hidden = false;
-      const aiLaunch = $("aiAstrologerLaunch");
-      if (aiLaunch) aiLaunch.hidden = false;
-
       await saveAstroSession(details,chart,location);
       document.dispatchEvent(new CustomEvent("astro:kundli-ready", { detail: chart }));
       if (details.saveToAccount) {
