@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Astro Bhagya Vidhata — वैदिक ज्योतिष, जन्म कुंडली, दशा, गोचर और AI ज्योतिषीय मार्गदर्शन।">
+  <meta name="description" content="Astro Bhagya Vidhata — वैदिक ज्योतिष, जन्म कुंडली, दशा और गोचर।">
   <link rel="canonical" href="https://astrobhagyavidhaata.in/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Astro Bhagya Vidhata | वैदिक ज्योतिष">
-  <meta property="og:description" content="जन्म कुंडली, दशा, गोचर और AI वैदिक ज्योतिषीय मार्गदर्शन।">
+  <meta property="og:description" content="जन्म कुंडली, दशा और गोचर।">
   <meta property="og:url" content="https://astrobhagyavidhaata.in/">
   <meta property="og:site_name" content="Astro Bhagya Vidhata">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Astro Bhagya Vidhata | वैदिक ज्योतिष">
-  <meta name="twitter:description" content="जन्म कुंडली, दशा, गोचर और AI वैदिक ज्योतिषीय मार्गदर्शन।">
+  <meta name="twitter:description" content="जन्म कुंडली, दशा और गोचर।">
   <meta name="theme-color" content="#17112b">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -73,7 +73,6 @@
     .secondary{background:#493568;color:white}
     #message,#walletMessage,#panchangMessage{display:none;padding:12px;margin-top:14px;border-radius:8px;background:#151020;color:#f5d994;line-height:1.6;overflow-wrap:anywhere}
     #kBox{margin-top:18px}
-    #aiAstrologer{margin:8px 0 12px!important}
     #kTxt{display:none!important}
     .app-folder{display:block;margin:14px 0;border:1px solid #70558e;border-radius:12px;background:#181326;padding:12px}
     .app-folder>summary{cursor:pointer;color:#f5d994;font-weight:bold;font-size:16px;padding:5px;list-style-position:inside}
@@ -263,7 +262,6 @@
       box-shadow: none !important;
     }
     body { top: 0px !important; }
-    #ai-response-box { user-select:text; }
     #message.message-success{background:#eaf7ef!important;color:#16834a!important;border:1px solid #b7e4c7!important}
   
     #goog-te-banner-frame,.goog-te-banner-frame,.goog-te-menu-frame,.goog-te-gadget,#goog-gt-tt,.goog-tooltip{display:none!important;visibility:hidden!important;height:0!important}
@@ -275,7 +273,6 @@
     .calculation-page{display:none;min-width:0;margin:12px 0;padding:12px;border:1px solid #66547f;border-radius:12px;background:#181326}
     .calculation-page.active{display:block}
   
-    #chatMessages:not(:has(.msg-bot,.msg-user)),#ai-response-box:not(:has(.ai-chat-message)){display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
 
         #kundliMatching{background:#fffaf2!important;color:#242424!important;border:1px solid #ead8c3!important}
     #kundliMatching>summary{color:#913d0b!important}
@@ -300,48 +297,6 @@
     @media(max-width:360px){.match-d1-cell{padding:1px}.match-d1-cell strong,.match-d1-cell small{font-size:8px}.match-d1-cell span{font-size:9px}}
 
 
-    /* Keep the AI astrologer directly below birth details; remove the oversized blank gap. */
-    #aiAstrologer{display:block!important;margin:8px 0 12px!important;padding:12px!important;scroll-margin-top:8px}
-    #aiAstrologer h2{margin:0 0 2px!important;font-size:12px!important;line-height:1.15!important;font-weight:600!important}
-    #aiAstrologer .chat-info{margin:4px 0 8px!important;line-height:1.4!important}
-    #ai-response-box:empty{display:none!important}
-    #aiAstrologer label{margin:8px 0 5px!important}
-    #aiAstrologerQuestion{margin:4px 0 6px!important;min-height:76px!important}
-    #aiAstrologerSend{margin:6px 0!important;padding:12px!important}
-    #aiAstrologerStatus{margin:3px 0 0!important;min-height:0!important}
-    .ai-chat-messages{max-height:220px!important;margin:6px 0!important;padding:0!important}
-
-  
-    /* Keep the consultation fullscreen after sending and while the answer is displayed. */
-    body.ai-chat-expanded{overflow:hidden!important;height:100%!important}
-    body.ai-chat-expanded #aiAstrologer{
-      position:fixed!important;top:var(--ai-visual-top,0px)!important;left:0!important;right:0!important;bottom:0!important;z-index:99999!important;
-      display:flex!important;flex-direction:column!important;
-      box-sizing:border-box!important;width:100vw!important;height:var(--ai-visual-height,100dvh)!important;
-      min-height:var(--ai-visual-height,100dvh)!important;max-height:none!important;
-      margin:0!important;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))!important;
-      overflow-y:auto!important;overflow-x:hidden!important;
-      border:0!important;border-radius:0!important;background:#fff!important;
-      box-shadow:none!important;
-    }
-    body.ai-chat-expanded #ai-response-box{
-      display:block!important;flex:1 1 auto!important;
-      width:100%!important;min-height:0!important;height:auto!important;
-      max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain!important;
-      margin:10px 0!important;padding:12px!important;
-    }
-    body.ai-chat-expanded #aiAstrologerQuestion{font-size:16px!important;flex:0 0 auto!important;}
-    body.ai-chat-expanded #aiAstrologerQuestion{
-      flex:0 0 auto!important;width:100%!important;min-height:110px!important;
-      max-height:30vh!important;resize:vertical!important;
-    }
-    body.ai-chat-expanded #aiAstrologerSend{flex:0 0 auto!important;margin:8px 0!important}
-    body.ai-chat-expanded #aiAstrologerStatus{flex:0 0 auto!important;min-height:22px!important}
-    body.ai-chat-expanded #aiAstrologer h2{flex:0 0 auto!important;margin:0 0 2px!important;font-size:11px!important;line-height:1.1!important}
-    body.ai-chat-expanded #aiAstrologer .chat-info{flex:0 0 auto!important}
-    body.ai-chat-expanded #aiAstrologer label{flex:0 0 auto!important}
-
-  
     .private-knowledge-item{margin:10px 0;padding:12px;border:1px solid #66547f;border-radius:10px;background:#181326}.private-knowledge-item strong,.private-knowledge-item small{display:block}.private-knowledge-item small{color:#c7b5df;margin-top:4px}.private-knowledge-item p{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.private-knowledge-actions{display:flex;gap:8px}.private-knowledge-actions button{margin:0;flex:1;padding:10px;font-size:13px}.private-knowledge-hint{color:#cbbbdc;font-size:12px;line-height:1.5}
   </style>
 </head>
@@ -390,15 +345,6 @@
       </form>
       
       <div id="message" role="status" aria-live="polite"></div>
-      <section id="aiAstrologer" class="ai-astrologer" aria-labelledby="aiAstrologerTitle">
-        <h2 id="aiAstrologerTitle">✨ ज्योतिष AI</h2>
-        <div id="ai-response-box" class="ai-chat-messages" role="log" aria-live="polite" aria-readonly="true"></div>
-        <label for="aiAstrologerQuestion">अपना सवाल लिखें</label>
-        <textarea id="aiAstrologerQuestion" lang="hi-IN" spellcheck="true" autocorrect="on" autocomplete="off" rows="3" maxlength="4000" placeholder="उदाहरण: मेरी नौकरी और करियर के योग कैसे हैं?"></textarea>
-        <button id="aiAstrologerSend" type="button">सवाल भेजें</button>
-        <p id="aiAstrologerStatus" role="status" aria-live="polite"></p>
-      </section>
-
       <div id="kBox" style="display:none"><h2>🪷 आपकी जन्म कुंडली</h2><div id="mainChartSlot"><div class="chart-view-toolbar" role="group" aria-label="कुंडली चुनें"><button type="button" class="chart-view-btn active" data-chart-target="chartD1">D1</button><button type="button" class="chart-view-btn" data-chart-target="chartD9">D9</button><button type="button" class="chart-view-btn" data-chart-target="chartMoon">चंद्र कुंडली</button><button type="button" class="chart-view-btn" data-chart-target="planetNakshatra">ग्रह-नक्षत्र</button></div><div id="chartCards" class="chart-cards"></div><div id="planetNakshatra" class="nakshatra-panel"></div>
       
       <div id="kundliDetailDeck" class="kundli-detail-deck">
@@ -615,6 +561,6 @@
   </script>
   <script src="/birth-inputs.js?v=mobile-form-20261124-2"></script>
   <script src="/app.js"></script>
-  <script src="/kundli.js?v=mobile-form-20261124-2"></script><script src="/background_resume.js"></script><script src="kundli_matching.js?v=koota-meaning-1"></script><script src="kundli-history.js"></script><script src="panchang.js"></script><script src="gochar.js"></script><script src="i18n.js"></script><script src="/ai_chat.js?v=profile-birth-fallback-1"></script><script src="/private-knowledge.js?v=1"></script>
+  <script src="/kundli.js?v=mobile-form-20261124-2"></script><script src="/background_resume.js"></script><script src="kundli_matching.js?v=koota-meaning-1"></script><script src="kundli-history.js"></script><script src="panchang.js"></script><script src="gochar.js"></script><script src="i18n.js"></script><script src="/private-knowledge.js?v=1"></script>
 </body>
 </html>
