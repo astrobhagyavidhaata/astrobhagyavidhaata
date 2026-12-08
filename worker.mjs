@@ -2,6 +2,7 @@ import consultationHandler from "./api/consultation.js";
 import kundliHandler from "./api/kundli.js";
 import gocharHandler from "./api/gochar.js";
 import panchangHandler from "./api/panchang.js";
+import privateKnowledgeHandler from "./api/private-knowledge.js";
 
 import profileBirthMatch from "./lib/profile-birth-match.js";
 const { isLocked1997AmravatiProfile } = profileBirthMatch;
@@ -169,6 +170,11 @@ export default {
       }
       if (url.pathname === "/api/panchang") {
         return await runGetApi(panchangHandler, request, bindings);
+      }
+
+      // Owner-only private astrology knowledge API.
+      if (url.pathname === "/api/private-knowledge") {
+        return await privateKnowledgeHandler(request, bindings);
       }
 
       if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
