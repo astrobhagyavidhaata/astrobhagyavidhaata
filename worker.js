@@ -125,6 +125,12 @@ async function serveGithubStatic(request, env, ctx) {
   const url = new URL(request.url);
   let assetPath = url.pathname === "/" ? "/index.html" : url.pathname;
   if (!assetPath.startsWith("/") || assetPath.includes("..") || assetPath.includes("\\\\") || assetPath.startsWith("/api/")) return null;
+  // Public Jyotish articles use clean directory-style URLs resolved to index.html.
+  if (assetPath === "/jyotish") assetPath = "/jyotish/";
+  if (assetPath.startsWith("/jyotish/") && !/\.[a-z0-9]+$/i.test(assetPath)) {
+    if (!assetPath.endsWith("/")) assetPath += "/";
+    assetPath += "index.html";
+  }
   const originUrl = "https://raw.githubusercontent.com/astrobhagyavidhaata/astrobhagyavidhaata/main/public" + assetPath;
   const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261124_mobile_form_2" + assetPath + url.search, { method: "GET" });
   const cache = caches.default;
