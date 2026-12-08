@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17112b">
+<title>निजी ज्योतिषीय ज्ञान | Astro Bhagya Vidhata</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:#100d1c;color:#fff;font:16px Arial,sans-serif}
+main{max-width:760px;margin:24px auto}.panel{background:#211a32;border:1px solid #57415d;border-radius:16px;padding:24px}
+h1{color:#ff8a24;font-size:26px}h2{color:#ffb45e}p{line-height:1.7;color:#ddd}
+label{display:block;margin:18px 0 8px;color:#f5d994}input,textarea{display:block;width:100%;padding:14px;border:1px solid #756b7b;border-radius:10px;background:#fff;color:#17112b;font-size:17px}
+button{margin:14px 8px 0 0;padding:13px 18px;border:0;border-radius:9px;background:#f36b00;color:white;font-weight:700;font-size:16px}
+button.secondary{background:#55445f}.private-knowledge-item,.legal-details{margin:14px 0;padding:16px;border:1px solid #57415d;border-radius:10px}
+.private-knowledge-actions{display:flex;gap:8px;flex-wrap:wrap}small{display:block;color:#f5d994;margin-top:6px}
+[hidden]{display:none!important}a{color:#ffb45e}
+</style>
+</head>
+<body><main><section class="panel" id="privateKnowledgePanel">
+<h1>🔒 मेरा निजी ज्योतिषीय ज्ञान</h1>
+<p>यह विभाग आपके निजी उपयोग के लिए है। लॉगिन के बाद ही आपका सुरक्षित ज्ञान दिखाई देगा। ग्राहक इस पेज को ऐप के मेन्यू में नहीं देखेंगे।</p>
+<div id="privateKnowledgeStatus" role="status" aria-live="polite"></div>
+<div id="privateKnowledgeAuth">
+<div id="privateKnowledgeSetup">
+<label for="privateKnowledgeSetupCode">एक बार इस्तेमाल होने वाला सेटअप कोड</label>
+<input id="privateKnowledgeSetupCode" type="password" autocomplete="one-time-code" placeholder="सेटअप कोड डालें">
+<label for="privateKnowledgeNewPassword">नया निजी पासवर्ड बनाएँ (कम-से-कम 12 अक्षर)</label>
+<input id="privateKnowledgeNewPassword" type="password" autocomplete="new-password" minlength="12" placeholder="मजबूत पासवर्ड">
+<label for="privateKnowledgeConfirmPassword">पासवर्ड दोबारा लिखें</label>
+<input id="privateKnowledgeConfirmPassword" type="password" autocomplete="new-password" minlength="12" placeholder="पासवर्ड की पुष्टि">
+<button type="button" id="privateKnowledgeSetupButton">निजी पासवर्ड सेट करें</button>
+</div>
+<div id="privateKnowledgeLogin" hidden>
+<label for="privateKnowledgePassword">निजी पासवर्ड</label>
+<input id="privateKnowledgePassword" type="password" autocomplete="current-password" placeholder="अपना निजी पासवर्ड डालें">
+<button type="button" id="privateKnowledgeLoginButton">लॉगिन करें</button>
+</div></div>
+<div id="privateKnowledgeEditor" hidden>
+<div class="legal-details"><strong>अपना ज्योतिषीय ज्ञान लिखें</strong>
+<label for="privateKnowledgeTitle">विषय / शीर्षक</label><input id="privateKnowledgeTitle" maxlength="160" placeholder="जैसे: सप्तम भाव में शनि">
+<label for="privateKnowledgeCategory">श्रेणी</label><input id="privateKnowledgeCategory" maxlength="80" placeholder="विवाह, करियर, धन आदि">
+<label for="privateKnowledgeHindi">निजी ज्ञान (हिंदी)</label><textarea id="privateKnowledgeHindi" rows="7" maxlength="30000" placeholder="अपना ज्योतिषीय ज्ञान लिखें"></textarea>
+<button type="button" id="privateKnowledgeVoice" class="secondary">🎙️ बोलकर लिखें</button>
+<label for="privateKnowledgeEnglish">अंग्रेज़ी में उत्तर (वैकल्पिक)</label><textarea id="privateKnowledgeEnglish" rows="4" maxlength="30000"></textarea>
+<button type="button" id="privateKnowledgeSave">ज्ञान सुरक्षित करें</button><button type="button" id="privateKnowledgeNew" class="secondary">नया ज्ञान</button>
+</div><h2>सेव किया हुआ निजी ज्ञान</h2><div id="privateKnowledgeList"></div>
+<button type="button" id="privateKnowledgeLogout" class="secondary">लॉगआउट</button>
+</div></section></main>
+<script src="/private-knowledge.js?v=owner-admin-1"></script></body></html>
