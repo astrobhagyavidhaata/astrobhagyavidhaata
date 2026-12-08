@@ -180,6 +180,9 @@ export default {
   async fetch(request, env = {}, ctx) {
     try {
       const url = new URL(request.url);
+      if (url.pathname === "/owner-knowledge" || url.pathname === "/owner-knowledge/") {
+        return Response.redirect(new URL("/owner-knowledge.html", url), 302);
+      }
       const isConsultation = url.pathname === "/api/consultation";
       const origin = request.headers.get("Origin") || "";
       const allowedOrigins = new Set(["https://astrobhagyavidhaata.in","https://www.astrobhagyavidhaata.in","https://astrobhagyavidhaata.info","https://www.astrobhagyavidhaata.info"]);
