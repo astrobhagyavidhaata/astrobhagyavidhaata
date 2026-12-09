@@ -78,7 +78,7 @@ async function serveGithubStatic(request, env, ctx) {
   let assetPath = url.pathname === "/" ? "/index.html" : url.pathname;
   if (!assetPath.startsWith("/") || assetPath.includes("..") || assetPath.includes("\\\\") || assetPath.startsWith("/api/")) return null;
   const originUrl = "https://raw.githubusercontent.com/astrobhagyavidhaata/astrobhagyavidhaata/main/public" + assetPath;
-  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261124_profile_gate_8_birthfallback" + assetPath + url.search, { method: "GET" });
+  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261209_article_watermark_1" + assetPath + url.search, { method: "GET" });
   const cache = caches.default;
   if (request.method === "GET") {
     const cached = await cache.match(cacheKey);
@@ -94,6 +94,39 @@ async function serveGithubStatic(request, env, ctx) {
     let html = await upstream.text();
     const hideIncomplete = '<style id="hide-incomplete-bala-tabs">#astroSlideNav>.astro-tab-btn:nth-of-type(3),#astroSlideNav>.astro-tab-btn:nth-of-type(4),#astroSlideViewport>#slide-shadbala,#astroSlideViewport>#slide-bhavabala{display:none!important}</style>';
     html = html.includes("</head>") ? html.replace("</head>", hideIncomplete + "</head>") : hideIncomplete + html;
+
+    // Article-page watermark and light copy deterrents. Server-rendered article text stays indexable.
+    if (url.pathname.startsWith("/jyotish/")) {
+      const protectionStyle = `<style id="astro-article-protection">
+        .astro-article-watermark{position:fixed;inset:-35%;z-index:99999;pointer-events:none;user-select:none;
+          display:grid;grid-template-columns:repeat(3,minmax(260px,1fr));grid-auto-rows:150px;
+          align-items:center;justify-items:center;transform:rotate(-27deg);opacity:.095;overflow:hidden;
+          color:#765a32;font:600 17px/1.4 Arial,sans-serif;letter-spacing:1px;text-align:center}
+        .astro-article-watermark span{white-space:nowrap}
+        .protected-content,.astro-article-content{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+        @media print{.astro-article-watermark{opacity:.16!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+      </style>`;
+      const watermark = '<div class="astro-article-watermark" aria-hidden="true" role="presentation">' +
+        Array.from({length:30}, () => '<span>astrobhagyavidhaata.in · Astro Bhagya Vidhaata</span>').join("") +
+        '</div>';
+      if (!html.includes('id="astro-article-protection"')) {
+        html = html.includes("</head>") ? html.replace("</head>", protectionStyle + "</head>") : protectionStyle + html;
+      }
+      if (!html.includes('class="astro-article-watermark"')) {
+        html = html.includes("<body") ? html.replace(/<body([^>]*)>/i, match => match + watermark) : watermark + html;
+      }
+      const copyGuard = `<script id="astro-article-copy-guard">
+        (()=>{const article=document.querySelector('.protected-content,article');if(!article)return;
+          ['contextmenu','copy','cut','dragstart'].forEach(type=>article.addEventListener(type,event=>event.preventDefault()));
+          document.addEventListener('keydown',event=>{const key=event.key.toLowerCase();
+            if((event.ctrlKey||event.metaKey)&&['c','x','s','p','u'].includes(key))event.preventDefault();
+          });
+        })();
+      </script>`;
+      if (!html.includes('id="astro-article-copy-guard"')) {
+        html = html.includes("</body>") ? html.replace("</body>", copyGuard + "</body>") : html + copyGuard;
+      }
+    }
     headers.set("Content-Type", "text/html; charset=utf-8");
     response = new Response(html, { status: upstream.status, headers });
   } else {
