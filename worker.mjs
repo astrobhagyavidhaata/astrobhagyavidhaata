@@ -75,10 +75,11 @@ async function runApi(handler, request, env = {}, allowedBodyKeys = null) {
 async function serveGithubStatic(request, env, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
-  let assetPath = url.pathname === "/" ? "/index.html" : url.pathname;
+  let assetPath = url.pathname === "/" ? "/jyotish/index.html" : url.pathname;
+  if (assetPath.startsWith("/jyotish/") && assetPath.endsWith("/")) assetPath += "index.html";
   if (!assetPath.startsWith("/") || assetPath.includes("..") || assetPath.includes("\\\\") || assetPath.startsWith("/api/")) return null;
   const originUrl = "https://raw.githubusercontent.com/astrobhagyavidhaata/astrobhagyavidhaata/main/public" + assetPath;
-  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261209_article_watermark_1" + assetPath + url.search, { method: "GET" });
+  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261210_articles_only_1" + assetPath + url.search, { method: "GET" });
   const cache = caches.default;
   if (request.method === "GET") {
     const cached = await cache.match(cacheKey);
@@ -165,6 +166,9 @@ export default {
   async fetch(request, env = {}, ctx) {
     try {
       const url = new URL(request.url);
+      if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+        return Response.json({ success: false, message: "Astrology app services have been permanently retired." }, { status: 410, headers: { "Cache-Control": "no-store" } });
+      }
       const isConsultation = url.pathname === "/api/consultation";
       const origin = request.headers.get("Origin") || "";
       const allowedOrigins = new Set(["https://astrobhagyavidhaata.in","https://www.astrobhagyavidhaata.in","https://astrobhagyavidhaata.info","https://www.astrobhagyavidhaata.info"]);
