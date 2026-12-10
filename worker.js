@@ -1,5 +1,4 @@
 import consultationHandler from "./api/consultation.js";
-import kundliHandler from "./api/kundli.js";
 import gocharHandler from "./api/gochar.js";
 import panchangHandler from "./api/panchang.js";
 import privateKnowledgeHandler, { privateKnowledgeAnswer } from "./api/private-knowledge.js";
@@ -123,7 +122,7 @@ async function runApi(handler, request, env = {}, allowedBodyKeys = null) {
 async function serveGithubStatic(request, env, ctx) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
   const url = new URL(request.url);
-  let assetPath = url.pathname === "/" ? "/index.html" : url.pathname;
+  let assetPath = url.pathname === "/" ? "/jyotish/index.html" : url.pathname;
   if (!assetPath.startsWith("/") || assetPath.includes("..") || assetPath.includes("\\\\") || assetPath.startsWith("/api/")) return null;
   // Public Jyotish articles use clean directory-style URLs resolved to index.html.
   if (assetPath === "/jyotish") assetPath = "/jyotish/";
@@ -132,7 +131,7 @@ async function serveGithubStatic(request, env, ctx) {
     assetPath += "index.html";
   }
   const originUrl = "https://raw.githubusercontent.com/astrobhagyavidhaata/astrobhagyavidhaata/main/public" + assetPath;
-  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_v20261124_mobile_form_2" + assetPath + url.search, { method: "GET" });
+  const cacheKey = new Request("https://astrobhagyavidhaata.in/__github_static_cache_articles_only_20261211" + assetPath + url.search, { method: "GET" });
   const cache = caches.default;
   if (request.method === "GET") {
     const cached = await cache.match(cacheKey);
@@ -186,6 +185,10 @@ export default {
   async fetch(request, env = {}, ctx) {
     try {
       const url = new URL(request.url);
+      // Do not expose the retired Kundli UI or its old script URLs.
+      if (/^\/(?:kundli|kundli-history|kundli_matching)(?:\.js|\.html)?\/?$/i.test(url.pathname)) {
+        return new Response("Gone", { status: 410, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+      }
       if (url.pathname === "/owner-knowledge" || url.pathname === "/owner-knowledge/") {
         return Response.redirect(new URL("/owner-knowledge.html", url), 302);
       }
@@ -260,9 +263,11 @@ export default {
         return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
       }
 
-      // Kundli calculation API
-      if (url.pathname === "/api/chart" || url.pathname === "/api/kundli") {
-        return await runApi(kundliHandler, request, bindings);
+      // Legacy Kundli calculation endpoints are permanently retired.
+      if (url.pathname === "/api/chart" || url.pathname === "/api/kundli" || url.pathname === "/api/kundlis") {
+        return Response.json({ success: false, message: "Kundli services have been permanently retired." }, {
+          status: 410, headers: { "Cache-Control": "no-store" }
+        });
       }
 
       if (url.pathname === "/api/gochar") {
