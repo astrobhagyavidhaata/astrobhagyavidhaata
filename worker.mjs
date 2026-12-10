@@ -1,5 +1,4 @@
 import consultationHandler from "./api/consultation.js";
-import kundliHandler from "./api/kundli.js";
 import gocharHandler from "./api/gochar.js";
 import panchangHandler from "./api/panchang.js";
 import privateKnowledgeHandler from "./api/private-knowledge.js";
@@ -166,8 +165,9 @@ export default {
   async fetch(request, env = {}, ctx) {
     try {
       const url = new URL(request.url);
-      if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
-        return Response.json({ success: false, message: "Astrology app services have been permanently retired." }, { status: 410, headers: { "Cache-Control": "no-store" } });
+      // Do not expose the retired Kundli UI or its old script URLs.
+      if (/^\/(?:kundli|kundli-history|kundli_matching)(?:\.js|\.html)?\/?$/i.test(url.pathname)) {
+        return new Response("Gone", { status: 410, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
       }
       const isConsultation = url.pathname === "/api/consultation";
       const origin = request.headers.get("Origin") || "";
@@ -197,9 +197,11 @@ export default {
         return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
       }
 
-      // Kundli calculation API
-      if (url.pathname === "/api/chart" || url.pathname === "/api/kundli") {
-        return await runApi(kundliHandler, request, bindings);
+      // Legacy Kundli calculation endpoints are permanently retired.
+      if (url.pathname === "/api/chart" || url.pathname === "/api/kundli" || url.pathname === "/api/kundlis") {
+        return Response.json({ success: false, message: "Kundli services have been permanently retired." }, {
+          status: 410, headers: { "Cache-Control": "no-store" }
+        });
       }
 
       if (url.pathname === "/api/gochar") {
